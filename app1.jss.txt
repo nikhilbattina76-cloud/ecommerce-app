@@ -1,0 +1,14 @@
+fetch("http://localhost:3000/products")
+.then(res => res.json())
+.then(products => {
+
+document.getElementById("products").innerHTML =
+products.map(p => `
+<div>
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+<button>Add To Cart</button>
+</div>
+`).join("");
+
+});
